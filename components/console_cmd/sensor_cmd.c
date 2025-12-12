@@ -37,7 +37,7 @@ static struct {
 
 
 static void register_read_cmd(void){
-	ESP_LOGD(TAG, "Setting up sensor read command");
+        ESP_LOGD(TAG, "Setting up sensor read command");
 
 	set_args.num_reads = arg_int0(NULL, "num_reads", "<n>", "requested number of reads");
 	// sensor_read --num_reads=10
@@ -52,32 +52,12 @@ static void register_read_cmd(void){
 	        .func = &sensor_read,
 			.argtable = &set_args,
 	    };
-	    ESP_ERROR_CHECK( esp_console_cmd_register(&cmd) );
-}
-
-static void register_alt_read_cmd(void){
-	ESP_LOGD(TAG, "Setting up sensor read oammand");
-
-	set_args.num_reads = arg_int0(NULL, "num_reads", "<n>", "requested number of reads");
-	// sensor_read --num_reads=10
-	// cmd {sensor_read:10}
-
-	set_args.end = arg_end(2);
-
-	const esp_console_cmd_t cmd = {
-	        .command = "ensor_read",
-	        .help = "Sensor Read Cmd arguments number of reads",
-	        .hint = NULL,
-	        .func = &sensor_read,
-			.argtable = &set_args,
-	    };
-	    ESP_ERROR_CHECK( esp_console_cmd_register(&cmd) );
+            ESP_ERROR_CHECK( esp_console_cmd_register(&cmd) );
 }
 
 void register_sensor(void){
-	ESP_LOGD(TAG, "Setting up sensor read command");
-	register_read_cmd();
-	register_alt_read_cmd();
+        ESP_LOGD(TAG, "Setting up sensor read command");
+        register_read_cmd();
 }
 
 
